@@ -28,6 +28,12 @@
     bc.addEventListener('click',function(){bk.hidden=true;bb.setAttribute('aria-expanded','false');bb.focus()});
   }
   var xl=document.getElementById('xpList'),xa=document.getElementById('xpAll');
-  if(xl&&xa){xa.addEventListener('click',function(){var o=xl.classList.toggle('all');xa.setAttribute('aria-expanded',o);xa.textContent=o?'Show fewer roles':'Show all 7 roles'})}
+  if(xl&&xa){
+    var setXp=function(o){xl.classList.toggle('all',o);xa.setAttribute('aria-expanded',o);xa.textContent=o?'Show fewer roles':'Show all 7 roles'};
+    xa.addEventListener('click',function(){setXp(!xl.classList.contains('all'))});
+    /* landing page shows the highlights; the top menu "Experience" opens the full list */
+    Array.prototype.forEach.call(document.querySelectorAll('#links a[href="#experience"]'),function(a){a.addEventListener('click',function(){setXp(true)})});
+    if(location.hash==='#experience')setXp(true);
+  }
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
