@@ -11,5 +11,21 @@
     function done(){toast.textContent='Email copied: '+e;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},2200)}
     if(navigator.clipboard){navigator.clipboard.writeText(e).then(done,function(){location.href='mailto:'+e})}else{location.href='mailto:'+e}
   })}
+  var bb=document.getElementById('bookBtn'),bk=document.getElementById('booking');
+  if(bb&&bk){
+    var fr=document.getElementById('bookFrame'),bc=document.getElementById('bookClose');
+    bb.addEventListener('click',function(e){
+      e.preventDefault();
+      if(!fr.firstChild){
+        var f=document.createElement('iframe');
+        f.title='Book a call with Rahul Gupta (Calendly)';
+        f.src=bb.href+'?embed_type=Inline&embed_domain='+encodeURIComponent(location.hostname||'localhost')+'&background_color=ffffff&text_color=16181d&primary_color=0f766e';
+        fr.appendChild(f);
+      }
+      bk.hidden=false;bb.setAttribute('aria-expanded','true');
+      bk.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    bc.addEventListener('click',function(){bk.hidden=true;bb.setAttribute('aria-expanded','false');bb.focus()});
+  }
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
