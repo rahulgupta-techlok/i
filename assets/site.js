@@ -27,13 +27,24 @@
     });
     bc.addEventListener('click',function(){bk.hidden=true;bb.setAttribute('aria-expanded','false');bb.focus()});
   }
-  var xl=document.getElementById('xpList'),xa=document.getElementById('xpAll');
-  if(xl&&xa){
-    var setXp=function(o){xl.classList.toggle('all',o);xa.setAttribute('aria-expanded',o);xa.textContent=o?'Show fewer roles':'Show all 7 roles'};
-    xa.addEventListener('click',function(){setXp(!xl.classList.contains('all'))});
-    /* landing page shows the highlights; the top menu "Experience" opens the full list */
-    Array.prototype.forEach.call(document.querySelectorAll('#links a[href="#experience"]'),function(a){a.addEventListener('click',function(){setXp(true)})});
-    if(location.hash==='#experience')setXp(true);
-  }
+  var mw=document.getElementById('moreWork'),mb=document.getElementById('moreWorkBtn');
+  if(mw&&mb){mb.addEventListener('click',function(){
+    var o=mw.hidden;mw.hidden=!o;mb.setAttribute('aria-expanded',o);
+    mb.querySelector('.t').textContent=o?'Show fewer projects':'Show more projects';mb.querySelector('.pm').textContent=o?'\u2212':'+';
+  })}
+  /* layers: Experience, Skills, About open on top of the page (links fall back to more.html) */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'),function(el){
+    el.addEventListener('click',function(e){
+      var d=document.getElementById(el.getAttribute('data-open'));
+      if(!d||typeof d.showModal!=='function')return;
+      e.preventDefault();
+      links.classList.remove('open');btn.setAttribute('aria-expanded','false');
+      d.showModal();d.querySelector('.layer-body').scrollTop=0;document.documentElement.classList.add('layer-open');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('dialog.layer'),function(d){
+    d.addEventListener('close',function(){document.documentElement.classList.remove('layer-open')});
+    d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()});
+  });
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
