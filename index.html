@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -23,9 +23,9 @@
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
     <nav class="links" id="links" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="more.html#projects">Projects</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#about">About</a>
+      <a href="more.html#about">About</a>
       <a class="btn btn-dark" href="#contact">Let's Talk</a>
     </nav>
   </div>
@@ -39,10 +39,10 @@
       <p class="hello">Hello, I'm</p>
       <h1>Rahul Gupta</h1>
       <p class="role">AI &amp; Data Intelligence Engineer</p>
-      <p class="lead">I turn data into decisions. I build AI and data products end to end, from architecture choices and fast prototypes to reliable, reusable solutions in production. Data quality comes first, because well-structured data is what makes AI insights worth trusting. 5+ years across startups and large enterprises in Germany and India.</p>
+      <p class="lead">I turn data into decisions: AI and data products built end to end, from architecture to reliable solutions in production, with data quality first. 5+ years in Germany and India.</p>
       <div class="actions">
         <a class="btn btn-dark" href="#work">View my work <span aria-hidden="true">&darr;</span></a>
-        <a class="btn btn-line" href="#contact">Let's talk <span aria-hidden="true">&nearr;</span></a>
+        <a class="btn btn-line" href="more.html#about">More about me <span aria-hidden="true">&nearr;</span></a>
       </div>
       <div class="status">
         <span><i class="dot" aria-hidden="true"></i>Open to full-time roles</span>
@@ -76,66 +76,78 @@
 <div class="stats">
   <div class="wrap stat-grid">
     <div class="stat"><b>5<em>+</em></b><span>years in software, data and AI across 6+ companies</span></div>
-    <div class="stat"><b>8/8</b><span>expert reference answers matched by my thesis AI agent</span></div>
+    <div class="stat"><b>91<em>%</em></b><span>precision with a computer vision model</span></div>
     <div class="stat"><b>80<em>%</em></b><span>lower API latency with Redis caching on a process-mining platform</span></div>
     <div class="stat"><b>4<em>%</em></b><span>optimality gap, Gurobi factory layout planning at Schaeffler</span></div>
   </div>
 </div>
 
-<!-- CASE STUDIES -->
+<!-- CASE STUDIES (compact, expand on click) -->
 <section id="work">
   <div class="wrap">
     <div class="head">
       <div><p class="kicker">Selected work</p><h2>Case studies</h2></div>
-      <p>Three projects that show how I work: from process data and retrieval to agents and security.</p>
+      <p>Three projects that show how I work. Open one for the details.</p>
     </div>
 
-    <div class="cases">
-      <article class="case">
+    <div class="cgrid3">
+      <article class="ccard">
         <div class="visual">
           <div class="vtag">Master thesis · RWTH Aachen</div>
-          <div class="metric"><b>8/8</b><span>expert reference answers matched</span></div>
-          <div class="flow"><span>Process data</span><i>&rarr;</i><span>Retrieve</span><i>&rarr;</i><span>Agent reasoning</span><i>&rarr;</i><span>Recommendation</span></div>
+          <div class="metric"><b>RAG + MCP</b><span>AI agents grounded in process mining data</span></div>
         </div>
-        <div class="case-body">
+        <div class="ccard-body">
           <p class="cat">Agentic AI · Process Intelligence</p>
           <h3>Agent-Based AI Decision Support for Process Intelligence</h3>
-          <p class="meta">Mar 2026 – Sep 2026 · RWTH Aachen · FIR e.V.</p>
-          <p class="desc">An AI-agent decision support system that combines process mining data with LLM reasoning. It analyses bottlenecks, deviations and KPIs and turns them into interpretable recommendations, using RAG and tool-based agents, evaluated against real process scenarios and expert feedback.</p>
-          <ul class="tags"><li>LLMs</li><li>RAG</li><li>MCP</li><li>Process Mining</li><li>PM4Py</li><li>Vector DB</li></ul>
-          <span class="note">Details available on request</span>
+          <p class="sum">An AI agent that turns process mining data into recommendations people can act on.</p>
+          <details>
+            <summary><span class="t-open">Read case study</span><span class="t-close">Show less</span><span class="pm" aria-hidden="true"></span></summary>
+            <p class="meta">Mar 2026 – Sep 2026 · RWTH Aachen · FIR e.V.</p>
+            <p>An AI-agent decision support system that combines process mining data with LLM reasoning. It analyses bottlenecks, deviations and KPIs and turns them into interpretable recommendations, using RAG and tool-based agents, evaluated against real process scenarios and expert feedback.</p>
+            <div class="flow light"><span>Process data</span><i>&rarr;</i><span>Retrieve</span><i>&rarr;</i><span>Agent reasoning</span><i>&rarr;</i><span>Recommendation</span></div>
+            <ul class="tags"><li>LLMs</li><li>RAG</li><li>MCP</li><li>Process Mining</li><li>PM4Py</li><li>Vector DB</li></ul>
+            <span class="note">Details available on request</span>
+          </details>
         </div>
       </article>
 
-      <article class="case">
+      <article class="ccard">
         <div class="visual v2">
           <div class="vtag">FIR e.V. an der RWTH Aachen</div>
           <div class="metric"><b>80%</b><span>lower API latency with Redis caching</span></div>
-          <div class="flow"><span>Event logs (OCEL)</span><i>&rarr;</i><span>FastAPI + Redis</span><i>&rarr;</i><span>React dashboards</span></div>
         </div>
-        <div class="case-body">
+        <div class="ccard-body">
           <p class="cat">Full-stack · Process Mining</p>
           <h3>Object-Centric Process Mining Platform</h3>
-          <p class="meta">03/2025 – 03/2026 · Research Assistant</p>
-          <p class="desc">A full-stack platform for object-centric process mining: a FastAPI and PostgreSQL backend with Redis caching, and a React 18 / TypeScript front end with interactive process graphs and charts, shipped with Docker and nginx.</p>
-          <ul class="tags"><li>FastAPI</li><li>React 18</li><li>TypeScript</li><li>pm4py / OCEL</li><li>Redis</li><li>PostgreSQL</li><li>Docker</li></ul>
-          <span class="note">Details available on request</span>
+          <p class="sum">A full-stack platform that turns event logs into interactive process graphs and dashboards.</p>
+          <details>
+            <summary><span class="t-open">Read case study</span><span class="t-close">Show less</span><span class="pm" aria-hidden="true"></span></summary>
+            <p class="meta">03/2025 – 03/2026 · Research Assistant</p>
+            <p>A full-stack platform for object-centric process mining: a FastAPI and PostgreSQL backend with Redis caching, and a React 18 / TypeScript front end with interactive process graphs and charts, shipped with Docker and nginx.</p>
+            <div class="flow light"><span>Event logs (OCEL)</span><i>&rarr;</i><span>FastAPI + Redis</span><i>&rarr;</i><span>React dashboards</span></div>
+            <ul class="tags"><li>FastAPI</li><li>React 18</li><li>TypeScript</li><li>pm4py / OCEL</li><li>Redis</li><li>PostgreSQL</li><li>Docker</li></ul>
+            <span class="note">Details available on request</span>
+          </details>
         </div>
       </article>
 
-      <article class="case">
+      <article class="ccard">
         <div class="visual v3">
           <div class="vtag">LLM security</div>
-          <div class="metric"><b>0%</b><span>false positives · 1.00 precision · 75% attack detection · &lt;0.1 ms per prompt</span></div>
-          <div class="flow"><span>Prompt</span><i>&rarr;</i><span>Injection check</span><i>&rarr;</i><span>Secrets &amp; PII redaction</span><i>&rarr;</i><span>Model</span></div>
+          <div class="metric"><b>0%</b><span>false positives · 75% attack detection</span></div>
         </div>
-        <div class="case-body">
+        <div class="ccard-body">
           <p class="cat">LLM &amp; Agents · Security</p>
           <h3>LLM Security Gateway</h3>
-          <p class="meta">Tested reference implementation</p>
-          <p class="desc">An OpenAI-compatible proxy that blocks prompt injection and leaked secrets and redacts personal data before anything reaches the model.</p>
-          <ul class="tags"><li>FastAPI</li><li>vLLM</li><li>Docker</li><li>CI</li></ul>
-          <a class="more" href="https://github.com/rahulgupta-techlab/llm-security-gateway" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          <p class="sum">A proxy that stops prompt injection and data leaks before anything reaches the model.</p>
+          <details>
+            <summary><span class="t-open">Read case study</span><span class="t-close">Show less</span><span class="pm" aria-hidden="true"></span></summary>
+            <p class="meta">Tested reference implementation · 1.00 precision · &lt;0.1 ms per prompt</p>
+            <p>An OpenAI-compatible proxy that blocks prompt injection and leaked secrets and redacts personal data before anything reaches the model.</p>
+            <div class="flow light"><span>Prompt</span><i>&rarr;</i><span>Injection check</span><i>&rarr;</i><span>Secrets &amp; PII redaction</span><i>&rarr;</i><span>Model</span></div>
+            <ul class="tags"><li>FastAPI</li><li>vLLM</li><li>Docker</li><li>CI</li></ul>
+            <a class="more" href="https://github.com/rahulgupta-techlab/llm-security-gateway" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </details>
         </div>
       </article>
     </div>
@@ -153,19 +165,19 @@
       <a class="pcard" href="https://github.com/rahulgupta-techlab/multilingual-rag-chatbot" target="_blank" rel="noopener">
         <div class="pc-top"><span class="pc-cat">RAG &amp; Search</span><span class="pc-arrow" aria-hidden="true">&nearr;</span></div>
         <h3>Multilingual RAG Chatbot (EN/DE)</h3>
-        <p>Ask in German, get a cited answer from an English document: multilingual embeddings plus BM25 hybrid retrieval.</p>
+        <p>Ask in German, get a cited answer from an English document.</p>
         <span class="pc-metric">4/4 cross-lingual top-1 hits</span>
       </a>
       <a class="pcard" href="https://github.com/rahulgupta-techlab/hybrid-search-retrieval" target="_blank" rel="noopener">
         <div class="pc-top"><span class="pc-cat">RAG &amp; Search</span><span class="pc-arrow" aria-hidden="true">&nearr;</span></div>
         <h3>Hybrid Search Retrieval</h3>
-        <p>BM25 written from scratch plus dense search, fused with Reciprocal Rank Fusion and measured with recall@k and MRR.</p>
+        <p>BM25 plus dense search, fused with Reciprocal Rank Fusion.</p>
         <span class="pc-metric">1.00 MRR · recall@3 1.00</span>
       </a>
       <a class="pcard" href="https://github.com/rahulgupta-techlab/llm-eval-harness" target="_blank" rel="noopener">
         <div class="pc-top"><span class="pc-cat">LLM &amp; Agents</span><span class="pc-arrow" aria-hidden="true">&nearr;</span></div>
         <h3>LLM Evaluation Harness</h3>
-        <p>Scores LLM and RAG systems on correctness, groundedness, refusals, latency and cost before they ship.</p>
+        <p>Scores LLM and RAG systems on correctness, groundedness and cost before they ship.</p>
         <span class="pc-metric">Catches a fluent but hallucinating system</span>
       </a>
     </div>
@@ -173,51 +185,25 @@
   </div>
 </section>
 
-<!-- EXPERIENCE (compact) -->
+<!-- EXPERIENCE (3 latest, expand for all) -->
 <section id="experience">
   <div class="wrap">
     <div class="head">
       <div><p class="kicker">Career</p><h2>Experience</h2></div>
       <p>Seven roles in Germany and India, from enterprise IT to research and industrial AI.</p>
     </div>
-    <ul class="xp-mini">
+    <ul class="xp-mini" id="xpList">
       <li><span class="xlogo"><img src="assets/bosch.png" alt="Bosch"></span><div><b>Data Scientist</b><span class="co">Bosch · Working Student</span></div><span class="when">Mar 2026 – Dec 2026</span></li>
       <li><span class="xlogo"><img src="assets/fir.png" alt="FIR e.V. an der RWTH Aachen"></span><div><b>Master Thesis Project</b><span class="co">FIR e.V. an der RWTH Aachen</span></div><span class="when">Mar 2026 – Aug 2026</span></li>
       <li><span class="xlogo"><img src="assets/fir.png" alt="FIR e.V. an der RWTH Aachen"></span><div><b>Research Assistant: Software Engineer &amp; AI Agent for Decision Support</b><span class="co">FIR e.V. an der RWTH Aachen</span></div><span class="when">Mar 2025 – Mar 2026</span></li>
-      <li><span class="xlogo"><img src="assets/zeiss.png" alt="ZEISS SMT"></span><div><b>Analyst (Data and AI)</b><span class="co">ZEISS SMT · Internship</span></div><span class="when">Jul 2025 – Dec 2025</span></li>
-      <li><span class="xlogo"><img src="assets/gaenswein.png" alt="Dr. Gänswein Consulting"></span><div><b>Data Analytics and Strategy Consultant</b><span class="co">Dr. Gänswein Consulting · Working Student</span></div><span class="when">Feb 2025 – May 2025</span></li>
-      <li><span class="xlogo"><img src="assets/midland.svg" alt="Midland Credit Management"></span><div><b>Business Data Analyst</b><span class="co">Midland Credit Management</span></div><span class="when">Jun 2024 – Sep 2024</span></li>
-      <li><span class="xlogo"><img src="assets/cognizant.png" alt="Cognizant"></span><div><b>Associate</b><span class="co">Cognizant</span></div><span class="when">Nov 2020 – Jun 2024</span></li>
+      <li class="xtra"><span class="xlogo"><img src="assets/zeiss.png" alt="ZEISS SMT" loading="lazy"></span><div><b>Analyst (Data and AI)</b><span class="co">ZEISS SMT · Internship</span></div><span class="when">Jul 2025 – Dec 2025</span></li>
+      <li class="xtra"><span class="xlogo"><img src="assets/gaenswein.png" alt="Dr. Gänswein Consulting" loading="lazy"></span><div><b>Data Analytics and Strategy Consultant</b><span class="co">Dr. Gänswein Consulting · Working Student</span></div><span class="when">Feb 2025 – May 2025</span></li>
+      <li class="xtra"><span class="xlogo"><img src="assets/midland.svg" alt="Midland Credit Management" loading="lazy"></span><div><b>Business Data Analyst</b><span class="co">Midland Credit Management</span></div><span class="when">Jun 2024 – Sep 2024</span></li>
+      <li class="xtra"><span class="xlogo"><img src="assets/cognizant.png" alt="Cognizant" loading="lazy"></span><div><b>Associate</b><span class="co">Cognizant</span></div><span class="when">Nov 2020 – Jun 2024</span></li>
     </ul>
-    <div class="link-row"><a class="btn btn-line" href="more.html#experience">Full experience and skills <span aria-hidden="true">&rarr;</span></a></div>
-  </div>
-</section>
-
-<!-- ABOUT (short) -->
-<section id="about">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kicker">About</p><h2>Engineer by training. Data &amp; AI by calling.</h2></div>
-    </div>
-    <div class="about-short">
-      <div class="about-text">
-        <p>Before IT, I built ATVs (all-terrain vehicles) during my mechanical engineering degree. I led the team and took the vehicle to a national competition. That is where I learned engineering and management, and from there I grew into software, data and AI.</p>
-        <p>Today I go deepest on agentic AI and RAG: grounding LLM reasoning in enterprise knowledge, with guardrails against unsupported claims.</p>
-        <ul class="facts">
-          <li><b>Based in</b><span>Stuttgart, Germany · open to relocate across Germany, the EU and worldwide</span></li>
-          <li><b>Work permit</b><span>Valid German residence status · eligible for an EU Blue Card or work visa</span></li>
-          <li><b>Languages</b><span>English (fluent) · German (B1, improving) · Hindi (native)</span></li>
-        </ul>
-        <a class="more" href="more.html#about">More about me <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div>
-        <p class="kicker" style="margin-bottom:12px">Education</p>
-        <ul class="edu-mini" aria-label="Education">
-          <li><span class="elogo dark"><img src="assets/rwth.png" alt="RWTH Aachen University"></span><div><b>MSc Data Analytics &amp; Decision Science</b><small>RWTH Aachen University · thesis submitted Sep 2026</small></div></li>
-          <li><span class="elogo"><img src="assets/iitm.png" alt="IIT Madras"></span><div><b>Professional Studies in Data Science</b><small>IIT Madras</small></div></li>
-          <li><span class="elogo"><img src="assets/davv.png" alt="DAVV University"></span><div><b>B.Eng. Mechanical Engineering</b><small>IET DAVV, Indore</small></div></li>
-        </ul>
-      </div>
+    <div class="link-row two-btn">
+      <button class="btn btn-line" id="xpAll" type="button" aria-expanded="false" aria-controls="xpList">Show all 7 roles</button>
+      <a class="btn btn-line" href="more.html#experience">Full experience and skills <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>

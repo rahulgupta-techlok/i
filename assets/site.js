@@ -27,5 +27,7 @@
     });
     bc.addEventListener('click',function(){bk.hidden=true;bb.setAttribute('aria-expanded','false');bb.focus()});
   }
+  var xl=document.getElementById('xpList'),xa=document.getElementById('xpAll');
+  if(xl&&xa){xa.addEventListener('click',function(){var o=xl.classList.toggle('all');xa.setAttribute('aria-expanded',o);xa.textContent=o?'Show fewer roles':'Show all 7 roles'})}
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
